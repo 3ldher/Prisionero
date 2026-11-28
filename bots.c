@@ -1,176 +1,249 @@
-/*Se separa el codigo de los bots para hacer mas facil su manipulacion
-Las funciones los bots pasaron de ser funciones que no regresan nada a funciones que devueven valores enteros, esto se hace para que la funcion 
-que los llama, sepa la decision que han tomado
-se agrega la funcion del jugador, con el objetivo de que tambien participe 
-se agrega la funcion notfriend, funcion correspondiente a gustavo, donde, gracias a un ranking en base a los anios, toma su decision*/
+#include "protocolo.h"
 
+#include <stdio.h>
 
-#include"bots.h"
-#include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
+int player(atributos *a, atributos *b) {
+    (void)a;
+    (void)b;
+    int jugada = -1;
 
-//Funcion Marcos
-int titforthat(atributos *me, atributos *enemy){
+    for (;;) {
+        printf("Tu turno -> escribe 1 para COOPERAR o 0 para TRAICIONAR: ");
+        fflush(stdout);
+        if (scanf("%d", &jugada) == 1 && (jugada == TRAICIONAR || jugada == COOPERAR)) return jugada;
+        salir_si_eof();
+        printf("Opcion no valida. ");
+        limpiar_linea();
+    }
+}
 
-    if(enemy->id==0){
+int titforthat(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                    MARCOS\n");
         printf("==================================================\n");
         printf(" Marcos analiza cuidadosamente tu jugada anterior...\n\n");
     }
 
-    return (enemy->jugada2 == 0) ? 0 : 1;
+    int ultima[1];
+    int encontradas = ultimas(a, b->id, ultima, 1);
+
+    if (encontradas == 0) {
+        return 1;
+    }
+
+    return ultima[0];
 }
 
-//Funcion de Juan
-int cooperate(atributos *me, atributos *enemy){
-
-    if(enemy->id==0){
+int cooperate(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                     JUAN\n");
         printf("==================================================\n");
         printf(" Juan decide guardar silencio sin dudarlo.\n\n");
     }
 
-    return 0;
+    return 1;
 }
 
-//Funcion de Roger
-int defect(atributos *me, atributos *enemy){
-
-    if(enemy->id==0){
+int defect(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                     ROGER\n");
         printf("==================================================\n");
         printf(" Roger confiesa inmediatamente.\n\n");
     }
 
-    return 1;
+    return 0;
 }
 
-//Funcion de Santiago
-int randomenemy(atributos *me, atributos *enemy){
-
-    if(enemy->id==0){
+int randomenemy(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                   SANTIAGO\n");
         printf("==================================================\n");
         printf(" Santiago toma una decision impredecible...\n\n");
     }
 
-    return rand() % 2;
+    return generaraleatoriedad(a, 2);
 }
 
-//Funcion de Isabella
-int grudger(atributos *me, atributos *enemy){
-
-    if(enemy->id==0){
+int grudger(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                   ISABELLA\n");
         printf("==================================================\n");
         printf(" Isabella recuerda cada una de tus acciones...\n\n");
     }
 
-    return (me->traicion == 0)? 0:1;
+    return (a->relaciones[b->id].traiciones_recibidas > 0) ? 0 : 1;
 }
 
-//Funcion de Mei
-int mimo(atributos *me, atributos *enemy){
+int justice(atributos *a, atributos *b) {
+    int prob = generaraleatoriedad(a, 101);
 
-    if(enemy->id==0){
-        printf("\n==================================================\n");
-        printf("                      MEI\n");
-        printf("==================================================\n");
-        printf(" Mei revisa tu comportamiento reciente...\n\n");
-    }
-
-    return (enemy->jugada2==1 && enemy->jugada3==1)? 1:0;
-}
-
-//Funcion de Victor
-int justice(atributos *me, atributos *enemy){
-    int prob= rand()%100;
-
-    if(enemy->id==0){
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                     VICTOR\n");
         printf("==================================================\n");
         printf(" Victor analiza tu reputacion antes de decidir...\n\n");
     }
 
-    if(enemy->reputacion<25){
+    if (b->reputacion < 25) {
+        return 0;
+    } else if (b->reputacion < 50) {
+        return (prob < 50) ? 1 : 0;
+    } else if (b->reputacion < 75) {
+        return (prob < 75) ? 1 : 0;
+    } else {
         return 1;
-    } else if(enemy->reputacion<50){
-        return (prob<75)? 0: 1;
-    } else if(enemy->reputacion<75){
-        return (prob<75)? 0: 1;
-    } else return 0;
+    }
 }
 
-//Funcion de Dante
-int detective(atributos *me, atributos *enemy) {
+int notfriend(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
+        printf("\n==================================================\n");
+        printf("                     GUSTAVO\n");
+        printf("==================================================\n");
+        printf(" Gustavo intenta recordar que tocaba\n\n");
+    }
 
-    if (enemy->id == 0){
+    if (a->relaciones[b->id].encuentros % 2 == 0) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+int mimo(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
+        printf("\n==================================================\n");
+        printf("                      MEI\n");
+        printf("==================================================\n");
+        printf(" Mei cuenta cuantas veces has cruzado la linea...\n\n");
+    }
+
+    int ultimass[2];
+    int n = ultimas(a, b->id, ultimass, 2);
+
+    if (n == 2 && ultimass[0] == 0 && ultimass[1] == 0) {
+        return 0;
+    }
+
+    return 1;
+}
+
+int detective(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
         printf("                     DANTE\n");
         printf("==================================================\n");
         printf(" Dante observa en silencio, analizando tu patron...\n\n");
     }
 
-    if (me->estado < 4) {
-        int examen[] = {0, 1, 0, 0}; 
-        int decision = examen[me->estado];
-
-        if (enemy->jugada2 == 1) {
-            me->traicion = 1; 
-        }
-        me->estado++;
-        return decision;
+    int enc = a->relaciones[b->id].encuentros;
+    if (enc < 4) {
+        static const int examen[4] = {COOPERAR, TRAICIONAR, COOPERAR, COOPERAR};
+        return examen[enc];
     }
 
-    if (me->traicion == 0) {
-        return 1; 
-    } else {
-        return (enemy->jugada2 == 1) ? 1 : 0;
+    if (!traiciono_en_examen(a, b->id)) {
+        return TRAICIONAR;
     }
+
+    int ultima[1];
+    int encontradas = ultimas(a, b->id, ultima, 1);
+    return (encontradas == 0) ? COOPERAR : ultima[0];
 }
 
-//Funcion para el jugador
-int player(){
-    int dec=0;
-    do{
-        printf("\n======================================================\n");
-        printf("                  TURNO DEL JUGADOR\n");
-        printf("======================================================\n");
-        printf(" Escribe 0 si colaboras\n");
-        printf(" Escribe 1 si decides traicionar\n\n");
-        scanf("%d", &dec);
-        printf("======================================================\n\n");
-    }while (dec!=1 && dec!=0);
-    
-    return dec;
-}
-
-//Funcion Gustavo
-int notfriend(atributos *me, atributos *enemy, atributos **participantes, int n) {
-
-    int rank_me = 0, rank_enemy = 0;
-
-    if(enemy->id==0){
+int cmplmntryone(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
         printf("\n==================================================\n");
-        printf("                     GUSTAVO\n");
+        printf("                     Noah\n");
         printf("==================================================\n");
-        printf(" Gustavo evalua la jerarquia del grupo antes de actuar...\n\n");
+        printf("    Hola! Te esta gustando este videojuego? ^^ \n\n");
     }
 
-    for (int i = 0; i < n; i++) {
-        if (participantes[i]->anios < me->anios) rank_me++;
-        if (participantes[i]->anios < enemy->anios) rank_enemy++;
+    //a continuacion una burla y riducles en codigo jajaja
+    const int ID_LIAM = 11;
+    Relacion exp_liam = b->relaciones[ID_LIAM];
+    long dossier_liam = (long)exp_liam.idRelacion * 101L
+                      + (long)exp_liam.confianza * 13L
+                      + (long)exp_liam.encuentros * 29L
+                      + (long)exp_liam.coopera_recibidas * 47L
+                      - (long)exp_liam.traiciones_recibidas * 53L;
+
+    Relacion exp_yo = b->relaciones[a->id];
+    long suma_nombre = 0;
+    for (int i = 0; b->nombre[i] != '\0' && i < 15; i++) {
+        suma_nombre += (unsigned char)b->nombre[i] * (i + 1);
     }
 
-    if (enemy->anios < me->anios) return 1;
-    if (rank_enemy == rank_me + 1) return 1;
+    long carga_rival = suma_nombre
+                     + (long)b->id * 7L
+                     + (long)b->reputacion * 5L
+                     - (long)b->miedo * 11L
+                     + (long)b->anios * 17L
+                     + (long)b->monedas * 3L
+                     + (long)b->estado * 23L
+                     + (long)(b->semillaespecial & 0xFFL)
+                     + (long)exp_yo.confianza * 2L
+                     + (long)b->total_jugadas * 19L
+                     + (long)b->capacidad_historial * 31L
+                     + (long)generaraleatoriedad(a, 89);
 
-    return rand() % 2;
+    long veredicto = dossier_liam + carga_rival;
+
+    return ((veredicto % 2L) == 0L && veredicto >= 0L) ? 1 : 0;
+}
+
+int cmplmntrytwo(atributos *a, atributos *b) {
+    if (b->id == 0 && mostrar_banner) {
+        printf("\n==================================================\n");
+        printf("                     Liam\n");
+        printf("==================================================\n");
+        printf("Noah dijo que te saludara... pero no me gusta este videojuego.\n\n");
+    }
+
+    const int ID_NOAH = 10;
+    const int ID_LIAM = 11;
+
+    //y mas chistes
+    Relacion r_noah_en_rival = b->relaciones[ID_NOAH];
+    Relacion r_liam_en_rival = b->relaciones[ID_LIAM];
+    Relacion r_yo_en_rival   = b->relaciones[a->id];
+
+    long factor_panico = (b->miedo >= 30) ? -77L : ((long)b->miedo * 13L + 11L);
+
+    long pulso_monedas = ((b->monedas % 2) == 0)
+                         ? ((long)b->monedas * 9L - (long)b->anios * 17L)
+                         : ((long)b->monedas * 15L + (long)b->reputacion * 4L);
+
+    long eco_pareja = ((long)r_noah_en_rival.coopera_recibidas * 31L
+                     - (long)r_noah_en_rival.traiciones_recibidas * 43L
+                     + (long)r_noah_en_rival.confianza * 3L)
+                    + ((long)r_liam_en_rival.encuentros * 23L
+                     + (long)r_liam_en_rival.coopera_recibidas * 19L
+                     - (long)r_liam_en_rival.traiciones_recibidas * 29L);
+
+    long eco_propio = (long)r_yo_en_rival.confianza * 5L
+                    + (long)r_yo_en_rival.encuentros * 7L
+                    - (long)r_yo_en_rival.traiciones_recibidas * 13L;
+
+    long firma_rival = 0;
+    for (int i = 14; i >= 0; i--) {
+        if (b->nombre[i] != '\0') {
+            firma_rival += (unsigned char)b->nombre[i] * (16 - i);
+        }
+    }
+
+    long caos_liam = (long)b->estado * 37L
+                   + (long)b->total_jugadas * 11L
+                   - (long)b->capacidad_historial * 5L
+                   + (long)(b->semillaespecial ^ a->semillaespecial)
+                   + (long)generaraleatoriedad(a, 61);
+
+    long juicio = factor_panico + pulso_monedas + eco_pareja + eco_propio + firma_rival + caos_liam;
+
+    return ((juicio % 3L) == 0L) ? 1 : 0;
 }
