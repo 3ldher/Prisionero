@@ -1,20 +1,42 @@
 #include "protocolo.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 int player(atributos *a, atributos *b) {
-    (void)a;
-    (void)b;
     int jugada = -1;
-
-    for (;;) {
-        printf("Tu turno -> escribe 1 para COOPERAR o 0 para TRAICIONAR: ");
-        fflush(stdout);
-        if (scanf("%d", &jugada) == 1 && (jugada == TRAICIONAR || jugada == COOPERAR)) return jugada;
-        salir_si_eof();
-        printf("Opcion no valida. ");
-        limpiar_linea();
+    printf("╔══════════════════════════════════════════════════════════════════╗\n");
+    printf("║                      Atributos del jugador                       ║\n");
+    printf("╠══════════════════════════════════════════════════════════════════╣\n");
+    printf("║ ID: %-4d | Monedas: %-4d | Tiempo: %-4d | Combo confianza: %-4d  ║\n", a->id, a->monedas, a->anios, a->relaciones[b->id].combo_confianza);
+    printf("║ Reputacion: %-4d  | Confianza Actual: %-4d  | Combo Miedo: %-4d  ║\n", a->reputacion, a->relaciones[b->id].confianza, a->combo_miedo);
+    printf("╚══════════════════════════════════════════════════════════════════╝\n");
+    printf("Tu turno -> escribe 1 para COOPERAR o 0 para TRAICIONAR: \n");
+    while (1) {
+        jugada = getchar();
+        if (jugada == EOF) {
+            printf("\nEntrada cerrada. Saliendo del juego...\n");
+            exit(-1);
+        }
+        if (jugada == '\n') {
+            printf("Entrada no valida. Intenta de nuevo: \n");
+            continue;
+        }
+        int siguiente = getchar();
+        if (siguiente == EOF) {
+            printf("\nEntrada cerrada. Saliendo del juego...\n");
+            exit(-1);
+        }
+        if (siguiente != '\n') {
+            limpiar_linea();
+            printf("Entrada no valida. Intenta de nuevo: \n");
+            continue;
+        }
+        jugada -= '0';
+        if (jugada == COOPERAR || jugada == TRAICIONAR) break;
+        printf("Entrada no valida. Intenta de nuevo: \n");
     }
+    return jugada;
 }
 
 int titforthat(atributos *a, atributos *b) {

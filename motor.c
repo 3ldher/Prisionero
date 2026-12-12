@@ -53,6 +53,7 @@ int traiciono_en_examen(const atributos *a, int id_rival) {
 void prepararseed(void) {
     int opcion = -1;
     int c=0;
+    int cuenta=0;
 
     printf("Escriba enter o escribra la semilla de la partida.\n");
 
@@ -82,6 +83,7 @@ void prepararseed(void) {
 
                 semilla=semilla*10+digito;
                 c=getchar();
+                cuenta++;
             }
             break;
         }
@@ -96,7 +98,20 @@ void prepararseed(void) {
     }
 
     if(opcion==1){
-        printf("\n===========\n Semilla ingresada: %d\n Comenzando partida...\n===========\n\n", semilla);
+        printf("╭");
+        for(int i=0; i<cuenta+21; i++){
+            printf("─");
+        }
+        printf("╮");
+        printf("\n│ Semilla ingresada: %d │\n│ Comenzando partida... ", semilla);
+        for(int i=0; i<cuenta-2; i++){
+            printf(" ");
+        }
+        printf("│\n╰");
+        for(int i=0; i<cuenta+21; i++){
+            printf("─");
+        }
+        printf("╯\n");
     }
 
     partidas = (rand() % 13) + 3;
@@ -110,6 +125,7 @@ void inicializar_participante(atributos *p, const char *nombre, int id) {
 
     p->reputacion = 50;
     p->miedo = 0;
+    p->combo_miedo = 0;
     p->anios = 0;
     p->monedas = 20;
     p->estado = 0;
@@ -126,6 +142,7 @@ void inicializar_participante(atributos *p, const char *nombre, int id) {
     for (int i = 0; i < jugadoresmaximos; i++) {
         p->relaciones[i].idRelacion = i;
         p->relaciones[i].confianza = 50;
+        p->relaciones[i].combo_confianza = 0;
         p->relaciones[i].encuentros = 0;
         p->relaciones[i].coopera_recibidas = 0;
         p->relaciones[i].traiciones_recibidas = 0;

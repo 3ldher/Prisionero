@@ -23,6 +23,7 @@ typedef struct RegistroJugada {
 typedef struct Relacion {
     int idRelacion;
     int confianza;
+    int combo_confianza;
     int encuentros;
     int coopera_recibidas;
     int traiciones_recibidas;
@@ -34,6 +35,7 @@ typedef struct atributos {
 
     int reputacion;
     int miedo;
+    int combo_miedo;
     int anios;
     int monedas;
     int estado;

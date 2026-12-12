@@ -1,8 +1,7 @@
-## Prisionero 6.1
+## Prisionero 6.2
 
-Nueva forma de trabajar: me he dado cuenta que se puede conectar el vsc a github, y subir cada cambio que haga. asi comenzare a subir actualizaciones sutiles. y las estare enumerando de esta forma: n1.n2, donde n1 se modifica cuando la version es grande o ya son tantos cambios pequeños que ya se considera una version diferente, y n2, se cambia cada cambio pequeños. 
-
-Este cambio trae las primeras mejoras de entrada del juego para la salida el juego o la seleccion de la semilla. 
+No lean esto como documentacion formal, leanlo con humor, como el diario de alguien que esta tendiendo a la locura. 
+En esta version solo cambie la lectura del jugador, agregando un recuadro que indica los atributos que tiene en ese momento, se que tiene bugs importantes y obvios para los que llevan rato en esto, pero primero quiero pulir cosas que considero mas importantes. gracias. 
 
 # ¿Prisionero en C?
 

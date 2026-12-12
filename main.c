@@ -1,13 +1,3 @@
-/*Sexta version del dilema del prisionero... 
-si, despues de 238 dias de inactividad, aqui los cambios 
-Reescripcion de titulo e historia a un contenido con mejor sentido y coherencia. Creacion de nuevos tipos de puntaje para nuevas mecanicas
-y recreacion de las estructuras de cada bot para mejora de cada algoritmo; guardado de historial completo de cada jugador.
-Se sigue manteniendo la dinamica de torneo, de todos contra todos. Dejo de usarse switch para bajarajear directamente el arreglo 
-de punteros de jugadores, y ejecutar los pares directamente. Tambien los algoritmos guardan una "tarjetas" para si mismas, en representacion 
-de relacion con los otros. Se han creado nuevos archivos: motor y protocolo, para un mejor manejo en la programacion. NUevo metodo para calcular score(lo se, es mejorable, muy mejorable).
-Ahora se guarda el historial completo de los jugadiores.Se han agregado dos nuevos algoritmos, complementary uno y dos! :D*/
-
-
 #include "protocolo.h"
 
 #include <stdio.h>
