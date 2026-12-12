@@ -27,20 +27,31 @@ int main(void) {
     };
 
     char ready = 0;
+    char readyx=0;
     int ronda = 0;
 
     titulo();
 
-    do {
-        if (scanf(" %c", &ready) != 1) {
-            printf("Entrada cerrada. Saliendo del juego... ");
-            return 1;
-        }
-    } while (ready != 'Y' && ready != 'y' && ready != '1' && ready != 'N' && ready != 'n' && ready != '0');
+    while(1){
+        ready = getchar();
 
-    if (ready == 'N' || ready == 'n' || ready == '0') {
-        printf("Saliendo del juego... ");
-        return 1;
+        if(ready==EOF) {
+            printf("\nEntrada cerrada. Saliendo del juego...\n");
+            return -1;
+        }
+    
+        if(ready == '\n') continue;
+
+        readyx=getchar();
+        if(readyx=='\n' ||readyx==EOF) break;
+
+        while((readyx=getchar())!='\n' && readyx!=EOF);
+        printf("Entrada no reconocida, presione cualquier tecla para continuar o 0 para salir\n");
+    }
+
+    if(ready == '0') {
+        printf("Saliendo del juego...\n");
+        return 0;
     }
 
     prepararseed();
@@ -75,13 +86,13 @@ int main(void) {
     for (int i = 0; i < jugadoresmaximos; i++) {
         int score = calcular_score(p[i]);
         printf("%-10s | Score: %4d | Monedas: %3d | Rep: %4d | Anios: %3d | Miedo: %3d -> %s\n",
-               p[i]->nombre,
-               score,
-               p[i]->monedas,
-               p[i]->reputacion,
-               p[i]->anios,
-               p[i]->miedo,
-               destino_nullsent(score));
+                p[i]->nombre,
+                score,
+                p[i]->monedas,
+                p[i]->reputacion,
+                p[i]->anios,
+                p[i]->miedo,
+                destino_nullsent(score));
     }
 
     printf("%d\n", semilla);

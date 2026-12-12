@@ -52,28 +52,52 @@ int traiciono_en_examen(const atributos *a, int id_rival) {
 
 void prepararseed(void) {
     int opcion = -1;
+    int c=0;
 
-    printf("0) Escribir semilla. \n1) Generar semilla aleatoria\n");
+    printf("Escriba enter o escribra la semilla de la partida.\n");
 
-    while (scanf("%d", &opcion) != 1 || (opcion != 0 && opcion != 1)) {
-        salir_si_eof();
-        printf("Opcion no reconocida, introduzca 0 o 1 por favor:\n");
-        limpiar_linea();
-    }
-    limpiar_linea();
+    while(1){
+        c=getchar();
 
-    if (opcion == 0) {
-        printf("Escriba la semilla por favor:\n");
-        while (scanf("%d", &semilla) != 1) {
-            salir_si_eof();
-            printf("Semilla no valida, escriba un numero entero:\n");
-            limpiar_linea();
+        if(c==EOF){
+            opcion=-1;
+            break;
         }
-    } else {
-        semilla = (int)time(NULL);
+
+        if(c=='\n'){
+            opcion=0;
+            semilla=(int)time(NULL);
+            break;
+        }
+
+        if(c>='0' && c<='9'){
+            opcion=1;
+            
+            while(c>='0' && c<='9'){
+                int digito=c-'0';
+                if(semilla>=(2147483647-digito)/10){
+                    opcion=-2;
+                    break;
+                }
+
+                semilla=semilla*10+digito;
+                c=getchar();
+            }
+            break;
+        }
     }
 
-    srand((unsigned int)semilla);
+    if(opcion==-1){
+        exit(-2);
+    }
+
+    if(opcion==0){
+        srand((unsigned int)semilla);
+    }
+
+    if(opcion==1){
+        printf("\n===========\n Semilla ingresada: %d\n Comenzando partida...\n===========\n\n", semilla);
+    }
 
     partidas = (rand() % 13) + 3;
     printf("Ciclos en la partida: %d\n", partidas);
@@ -340,6 +364,6 @@ void titulo(void) {
     printf("- la traicion y cooperacion simultanea, se apremia y castiga respectivamente.\n");
     printf("OBJETIVO:\n");
     printf("Terminar la partida con el mejor puntaje.\n\n");
-    printf("¿Estas listo para jugar (Y / N)\n");
+    printf("Presione cualquier tecla para comenzar, o 0 para salir\n");
     printf("------------------------------------------------------------\n");
 }

@@ -1,3 +1,9 @@
+## Prisionero 6.1
+
+Nueva forma de trabajar: me he dado cuenta que se puede conectar el vsc a github, y subir cada cambio que haga. asi comenzare a subir actualizaciones sutiles. y las estare enumerando de esta forma: n1.n2, donde n1 se modifica cuando la version es grande o ya son tantos cambios pequeños que ya se considera una version diferente, y n2, se cambia cada cambio pequeños. 
+
+Este cambio trae las primeras mejoras de entrada del juego para la salida el juego o la seleccion de la semilla. 
+
 # ¿Prisionero en C?
 
 Ya despues de como tres mil siglos sin mostrar signos de vida, estoy aqui. Me pregunto si alguien en el futuro leera esto. 
